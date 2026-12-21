@@ -11,7 +11,7 @@ Keep an open pull request moving by watching CI and reviews, addressing clear is
 
 1. Find the PR from the user's link or the current branch. Confirm its base branch, head branch, and current state.
 2. Wait for or inspect current CI results and open review feedback on the latest commit.
-3. If there are open review comments, use `address-comments` to handle obvious fixes, reply, and resolve them. If any comment needs a human decision, pause and surface it to the user.
+3. If there are open review comments, use `address-pr-comments` to handle obvious fixes, reply, and resolve them. If any comment needs a human decision, pause and surface it to the user.
 4. If CI fails, inspect the logs. Fix small, obvious failures directly, run the relevant checks, and push; check in with the user before making risky, broad, or behavior-changing fixes.
 5. Repeat on the new commit until CI passes and no open review issues remain, or until you hit a blocker that needs a human decision.
 6. Report the PR's current state, what you fixed, check results, anything still open, and the next step. Never say a check passed unless you actually saw it pass.

@@ -1,9 +1,9 @@
 ---
-name: review
+name: review-pr
 description: Review a code change for bugs, project standards, spec fit, and merge risk. Use when asked to review a branch, pull request, commit range, or work in progress.
 ---
 
-# Review
+# Review PR
 
 Review the diff between the chosen base and the current change. If the base isn't obvious, ask which branch, commit, or PR target to compare against.
 

@@ -11,9 +11,9 @@ Reusable AI agent skills and workflows for shipping software.
 
 ### Review & PRs
 
-- **review** — review a diff for bugs, project standards, spec fit, and merge risk.
+- **review-pr** — review a diff for bugs, project standards, spec fit, and merge risk.
 - **write-pr** — write a clear, reviewer-friendly PR title and description.
-- **address-comments** — fix obvious PR review comments, reply and resolve them, and suggest next steps for the rest.
+- **address-pr-comments** — fix obvious PR review comments, reply and resolve them, and suggest next steps for the rest.
 - **babysit-pr** — watch an open pull request through CI and review feedback until it is green or blocked.
 
 ### Sessions
@@ -25,4 +25,4 @@ These skills are defaults, not overrides. Always follow the project's own instru
 
 ## Usage
 
-Each skill lives in `skills/<name>/SKILL.md` and follows the Agent Skills format. Copy or install the skills you want into your agent's skills directory, then invoke them by name. `full-stop` composes `review` and `write-pr`, `babysit-pr` composes `address-comments`, and `full-send` composes `full-stop` and `babysit-pr`.
+Each skill lives in `skills/<name>/SKILL.md` and follows the Agent Skills format. Copy or install the skills you want into your agent's skills directory, then invoke them by name. `full-stop` composes `review-pr` and `write-pr`, `babysit-pr` composes `address-pr-comments`, and `full-send` composes `full-stop` and `babysit-pr`.

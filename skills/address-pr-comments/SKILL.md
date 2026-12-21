@@ -1,9 +1,9 @@
 ---
-name: address-comments
+name: address-pr-comments
 description: Review open pull request comments, fix the obvious ones directly, suggest next steps for the rest, reply to addressed threads, and resolve them. Use when the user asks to address PR comments or respond to review feedback.
 ---
 
-# Address Comments
+# Address PR Comments
 
 Do a focused pass over open pull request review comments: fix the clear ones, reply and resolve them, and surface anything that needs a human call.
 
