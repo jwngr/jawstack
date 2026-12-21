@@ -21,8 +21,6 @@ Reusable AI agent skills and workflows for shipping software.
 - **handoff** — summarize where work stands so another session can pick it up without starting over.
 - **catch-up** — check on older or paused work and recommend whether to continue, rework, or drop it.
 
-These skills are defaults, not overrides. Always follow the project's own instructions for local commands, conventions, and what requires approval.
-
 ## Usage
 
-Each skill lives in `skills/<name>/SKILL.md` and follows the Agent Skills format. Copy or install the skills you want into your agent's skills directory, then invoke them by name. `full-stop` composes `review-pr` and `write-pr`, `babysit-pr` composes `address-pr-comments`, and `full-send` composes `full-stop` and `babysit-pr`.
+Each skill lives in `skills/<name>/SKILL.md` and follows the Agent Skills format. Copy or install the skills you want into your agent's skills directory, then invoke them by name. Higher-level skills compose the smaller ones, so you can run individual steps on their own or chain them together end to end.
