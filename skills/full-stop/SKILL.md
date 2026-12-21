@@ -1,27 +1,27 @@
 ---
 name: full-stop
-description: Carry an authorized software change through implementation, verification, review, and a review-ready pull request, then stop before merge. Use when the user asks to finish a change or get it ready for review.
+description: Take a requested change through implementation, verification, review, and a ready-for-review pull request, then stop before merging. Use when the user asks to finish a change or get it ready for review.
 ---
 
 # Full Stop
 
-Take the requested change to a review-ready pull request. Do not merge it.
+Take the requested change all the way to a ready-for-review pull request, then stop. Do not merge it.
 
 ## Workflow
 
-1. **Confirm the outcome.** Identify the requested behavior and observable acceptance criteria from the conversation and project docs. Ask only for missing decisions that materially affect the result.
-2. **Inspect the project.** Read its instructions, current branch and status, relevant code, and existing checks. Preserve unrelated user changes.
-3. **Plan to the size of the work.** For meaningful design choices, settle affected interfaces and tradeoffs before broad implementation. Keep routine changes moving without unnecessary ceremony.
-4. **Implement in small steps.** Follow local conventions and use the project's preferred testing or debugging approach.
-5. **Verify.** Run checks required by the project and relevant to the change. Fix failures caused by the work; report unrelated failures clearly.
-6. **Review.** Inspect the complete diff against the intended behavior and project standards. Consider regressions, blast radius, reversibility, and rollout concerns. Fix valid findings and repeat relevant checks.
-7. **Prepare the PR.** Write a clear title and concise reviewer-focused description. Include motivation, behavior changed, verification, and material risk.
-8. **Stop at ready.** Open or update a draft PR unless the user or project asks otherwise. Report its URL, checks, review state, remaining risks, and next step. Do not merge.
+1. **Clarify the goal.** Understand what the change should do and how to tell it works, using the conversation and project docs. Ask only about missing decisions that would meaningfully change the result.
+2. **Read the room.** Check the project's instructions, current branch and git status, relevant code, and existing checks. Keep any unrelated local changes untouched.
+3. **Plan to fit the task.** For bigger or trickier changes, settle the design and tradeoffs before writing a lot of code. For straightforward work, just get moving.
+4. **Build in small steps.** Follow local conventions and use the project's usual testing and debugging workflow.
+5. **Verify.** Run the checks the project expects and any tests that cover your change. Fix failures you caused; report unrelated failures clearly.
+6. **Review.** Use `review` to inspect your full diff against the goal and project standards. Fix valid issues and re-run the relevant checks.
+7. **Write the PR.** Use `write-pr` to draft a clear title and reviewer-friendly description.
+8. **Open and stop.** Open or update a ready-for-review pull request (unless the user or project asks for a draft). Share the PR link, check results, review status, any remaining risks, and the next step. Do not merge.
 
 ## Boundaries
 
-- Follow the repository's instructions for branch names, checks, and PR format.
-- Continue through reversible local work without pausing for routine choices.
-- Stop before actions requiring authorization that has not been given, or when a consequential product or architecture decision is unresolved.
-- Do not claim completion when acceptance criteria or required checks remain unmet. State the blocker and the smallest next action.
-- Do not force unrelated scope into the PR.
+- Follow the repository's rules for branch names, checks, and PR format.
+- Keep moving through reversible local work without pausing for minor choices.
+- Pause and ask before doing anything that needs permission you don't have, or when an important product or design decision is still open.
+- Don't call the work done if required checks or goals aren't met—say what's blocking you and what needs to happen next.
+- Keep unrelated changes out of the PR.

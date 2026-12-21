@@ -1,22 +1,22 @@
 ---
 name: handoff
-description: Summarize active work so another agent or session can continue without repeating discovery. Use when the user asks for a handoff, context transfer, or session summary for continued work.
+description: Summarize active work so another agent or session can pick it up without repeating discovery. Use when the user asks for a handoff, context transfer, or session summary.
 ---
 
 # Handoff
 
-Leave the next session enough context to continue safely and efficiently.
+Give the next session everything it needs to pick up smoothly and safely, without making it re-read the whole conversation.
 
 ## Include
 
-- **Goal:** what outcome the user wants and why, in plain language.
+- **Goal:** what the user wants and why, in plain language.
 - **Current state:** what is done and where the work lives (branch, PR, files, or artifacts).
-- **Key decisions:** settled choices and constraints that would be costly to rediscover.
-- **Verification:** checks run and observed results; distinguish unrun checks.
-- **Next actions:** the smallest concrete steps, in priority order.
-- **Blockers:** unresolved decisions, access needs, or failures that matter.
-- **Suggested skills:** only those useful for the next steps.
+- **Key decisions:** settled choices and constraints that would be annoying to rediscover.
+- **Verification:** checks you ran and what happened, plus any important checks you didn't run.
+- **Next steps:** the smallest concrete actions to take next, in priority order.
+- **Blockers:** open decisions, missing access, or failures that need attention.
+- **Suggested skills:** only the ones that will actually help with the next steps.
 
-Reference existing plans, specs, issues, commits, and diffs instead of copying them. Keep the summary compact and omit chat chronology. Preserve exact identifiers and paths needed to resume. Never imply an action succeeded unless it did.
+Link or point to existing plans, specs, issues, commits, and diffs instead of copying them. Keep it compact—skip the play-by-play of how you got here. Include the exact IDs, branch names, and paths needed to resume, and never imply something succeeded unless it actually did.
 
-If the user names a destination or focus, use it. Otherwise, provide the handoff in the requested location or a temporary file appropriate to the current environment and report its path.
+Write the handoff directly in your reply by default. Only write it to a file if the user asks for one or gives you a path, and report that path when you do.

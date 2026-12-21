@@ -1,26 +1,26 @@
 ---
 name: catch-up
-description: Reassess older or paused work and give the user a concise current status and recommended next step. Use when the user says catch up, catch me up, or asks to resume an old task.
+description: Check on older or paused work and give the user a clear current status and recommended next step. Use when the user says catch up, catch me up, or asks to resume an old task.
 ---
 
 # Catch Up
 
-Reconstruct the state of older work, establish whether its goal still matters, and recommend a next action.
+Figure out where older work stands, whether it still matters, and what to do next.
 
 ## Workflow
 
-1. Find the relevant branch, PR, issue, plan, handoff, and recent conversation context. Inspect repository status before changing anything.
-2. Check current facts: whether the work is merged or closed, whether the underlying need remains, whether the base code has changed, and whether someone else has superseded it.
-3. Choose **CONTINUE**, **REWORK**, or **DROP**. Prefer continuing when evidence is incomplete or dropping would be a borderline judgment.
-4. Summarize in plain language:
+1. Find the relevant branch, PR, issue, plan, handoff, and recent context. Check git status before touching anything.
+2. Verify the current facts: is it already merged or closed, does the underlying need still exist, has the base branch moved on, or has someone else already solved it?
+3. Recommend one path: **CONTINUE**, **REWORK**, or **DROP**. When the evidence is incomplete or it's a close call, lean toward continuing rather than dropping.
+4. Summarize clearly in plain language:
    - **What this is:** one sentence on the goal and why it matters.
-   - **Where it stands:** branch or PR, completed work, current checks and review state.
-   - **What remains:** up to three real blockers or tasks.
-   - **Recommendation:** one concrete next action.
-5. If asked to resume, continue with the recommended work while preserving user changes.
+   - **Where it stands:** branch or PR, what's done, and current CI and review status.
+   - **What's left:** up to three real blockers or remaining tasks.
+   - **Recommendation:** one concrete next step.
+5. If the user asks you to pick it back up, continue with the recommended work while keeping any existing local changes intact.
 
 ## Boundaries
 
-- Catch-up alone does not authorize closing PRs or issues, posting comments, force-pushing, merging, or deleting branches and resources. Follow explicit user authorization and project rules for those actions.
-- Do not clean up resources unless their ownership and task association are confirmed.
-- If live GitHub or repository state cannot be checked, label the status as unverified.
+- Catching up does not give permission to close PRs or issues, post comments, force-push, merge, or delete branches. Ask first or follow explicit project rules.
+- Don't clean up branches or other resources unless you're sure they belong to this task.
+- If you can't check live GitHub or repository state, say clearly that the status is unverified.
