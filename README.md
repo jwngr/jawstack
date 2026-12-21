@@ -35,18 +35,13 @@ Larger workflows can call smaller workflows as steps. Make sure your agent can f
 
 For a team project, keep the selected skill files in that project's `.agents/skills/<name>/SKILL.md` and commit them. This makes the setup available to teammates and keeps it with the project. Copy the files, or use a skills installer that copies them into the project. Avoid symlinks for a shared setup: they point to a separate local checkout that teammates may not have. Symlinks are useful when you maintain one local source of truth and accept that the setup is machine-specific.
 
-For example, from the project root:
+For example, from the project root, install the two end-to-end workflows into the project:
 
 ```sh
 npx skills add jwngr/jawstack \
+  --scope project \
   --skill full-stop \
-  --skill full-send \
-  --skill review-pr \
-  --skill write-pr \
-  --skill address-pr-comments \
-  --skill babysit-pr \
-  --skill handoff \
-  --skill catch-up
+  --skill full-send
 ```
 
-Check the installer's output and commit the files it adds. If you prefer manual installation, copy each `skills/<name>/SKILL.md` into `.agents/skills/<name>/SKILL.md`.
+Check the installer's output and commit the files it adds. Add other workflows with additional `--skill <name>` options as needed. If you prefer manual installation, copy each selected `skills/<name>/SKILL.md` into `.agents/skills/<name>/SKILL.md`.
