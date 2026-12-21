@@ -25,6 +25,12 @@ Reusable AI agent skills and workflows for shipping software.
 
 Each skill lives in `skills/<name>/SKILL.md` and follows the Agent Skills format. Install only the skills you want in the skills directory your agent scans, then invoke them by name (or slash command if your agent supports that).
 
+### How the workflows fit together
+
+Some workflows handle one focused activity, while others combine implementation, verification, review, and PR preparation into an end-to-end flow. Follow-through workflows keep an existing PR moving through checks and feedback, with clear limits and stop conditions. Session workflows help preserve or recover context when work spans multiple sessions.
+
+Larger workflows can call smaller workflows as steps. Make sure your agent can find the steps a workflow depends on. Install only the workflows you plan to use; the descriptions explain their purpose and any dependencies.
+
 ### Installing in a project
 
 For a team project, keep the selected skill files in that project's `.agents/skills/<name>/SKILL.md` and commit them. This makes the setup available to teammates and keeps it with the project. Copy the files, or use a skills installer that copies them into the project. Avoid symlinks for a shared setup: they point to a separate local checkout that teammates may not have. Symlinks are useful when you maintain one local source of truth and accept that the setup is machine-specific.
@@ -43,10 +49,4 @@ npx skills add jwngr/jawstack \
   --skill catch-up
 ```
 
-Check the installer's output and commit the files it adds. If you prefer manual installation, copy each selected `skills/<name>/SKILL.md` into `.agents/skills/<name>/SKILL.md`.
-
-### How the workflows fit together
-
-Use individual skills when you need one step: `review-pr`, `write-pr`, or `address-pr-comments`. `full-stop` composes implementation, verification, review, and PR writing into a ready-for-review PR, then stops. `babysit-pr` continues an existing PR through CI and review feedback. `full-send` composes `full-stop` and `babysit-pr`, then merges after the required checks and approvals pass. `handoff` and `catch-up` support work across sessions; they do not replace the PR workflow.
-
-Install supporting skills when you use a workflow that calls them. For `full-stop`, include `review-pr` and `write-pr`. For `full-send`, include `full-stop`, `babysit-pr`, plus `review-pr`, `write-pr`, and `address-pr-comments`. A workflow can only invoke skills that your agent can find.
+Check the installer's output and commit the files it adds. If you prefer manual installation, copy each `skills/<name>/SKILL.md` into `.agents/skills/<name>/SKILL.md`.
