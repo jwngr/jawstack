@@ -11,7 +11,7 @@ Write for the reviewer. Make it easy to see why this change exists, what it does
 
 1. Check the repository's PR template and contribution guidelines, and follow their structure.
 2. Read the diff and pull the motivation from the request, issue, or spec. Don't guess or invent context.
-3. Write a title that describes the outcome for users or the system—not a list of files or vague activity.
+3. Write a title in the form `[Category] Describe the outcome`, using sentence case. Choose the area or subject of the work, not its change type. Starting points include `[Agents]`, `[Docs]`, `[CI]`, and `[Deps]`; for app features, use a descriptive name such as `[Search]`. Choose another concise category when it fits better. Keep established acronyms and product names capitalized.
 4. Draft the shortest description that answers a reviewer's main questions:
    - **Why:** the problem or goal behind the change.
    - **What changed:** a few outcome-focused bullets grouped by theme.
@@ -23,6 +23,7 @@ Write for the reviewer. Make it easy to see why this change exists, what it does
 ## Style
 
 - Lead with the problem or impact, not "This PR adds…".
+- Use backticks for code references in titles and descriptions, including file paths, commands, identifiers, and configuration keys. Do not format ordinary product names as code.
 - Use plain, specific language. Aim for roughly 120–220 words for a normal PR.
 - Group changes by behavior, not by commit history or file list.
 - Don't paste raw test logs, and never claim a check ran if it didn't.
