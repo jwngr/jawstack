@@ -1,6 +1,6 @@
 ---
 name: babysit-pr
-description: Follow an open pull request through CI and review feedback, fixing clear issues and verifying the updates. Use when the user asks to babysit, monitor, or keep an existing PR moving.
+description: Follow an open pull request through CI and review feedback, fixing clear issues and verifying the updates. Use when the user asks to babysit, monitor, watch CI, get a PR green, or keep an existing PR moving.
 ---
 
 # Babysit PR

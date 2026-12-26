@@ -1,6 +1,6 @@
 ---
 name: full-stop
-description: Take a requested change through implementation, verification, review, and a ready-for-review pull request, then stop before merging. Use when the user asks to finish a change or get it ready for review.
+description: Take a requested change through implementation, verification, review, and a ready-for-review pull request, then stop before merging. Use when the user says full stop, asks to finish a change, or wants it taken all the way to a PR.
 ---
 
 # Full Stop
