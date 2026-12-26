@@ -10,7 +10,7 @@ Keep an open pull request moving by watching CI and reviews, addressing clear is
 ## Workflow
 
 1. Find the PR from the user's link or the current branch. Confirm its base branch, head branch, and current state.
-2. Inspect current CI results and open review feedback on the latest commit. If checks are still running, poll at intervals of about 2 minutes, for up to 3 polling rounds (about 6 minutes total), then report the pending checks and stop unless the user asks you to keep waiting. Do not busy-loop.
+2. Inspect current CI results and open review feedback on the latest commit. If checks are still running, poll for up to 3 rounds without busy-looping, then report the pending checks and stop unless the user asks you to keep waiting.
 3. If there are open review comments, use `address-pr-comments` to handle obvious fixes, reply, and resolve them. If any comment needs a human decision, pause and surface it to the user.
 4. If CI fails, inspect the logs. Fix small, obvious failures directly, run the relevant checks, and push; check in with the user before making risky, broad, or behavior-changing fixes.
 5. Repeat on the new commit until CI passes and no open review issues remain, or until you hit a blocker that needs a human decision.
