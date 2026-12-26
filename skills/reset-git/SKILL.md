@@ -6,49 +6,56 @@ disable-model-invocation: true
 
 # Reset Git
 
-Account for the current repository, clean up completed work, and finish with the primary worktree clean on the latest integration branch. Do not clean up separate repositories. Follow the repository’s Git and agent guidance when present, and use the owning agent application’s cleanup mechanism when available.
+Account for the current repository, clean up completed work, and finish with the primary worktree clean on the latest integration branch.
 
-## Inventory
+## Rules
 
-1. Identify the primary and current worktrees, repository, integration branch, and its upstream remote. Use the repository’s documented conventions or remote default branch; if unclear, ask. Fetch the upstream remote and verify the integration branch. Inventory every local branch and worktree, including detached, locked, missing, and inaccessible worktrees.
-2. Inspect each worktree's tracked, untracked, and ignored files, local commits, and evidence of actual use or reservation. A lingering conversation associated with a checkout does not by itself mean work is active or prevent cleanup. Do not disrupt an agent actually working in a checkout; investigate unresolved ownership or evidence of ongoing work. Never remove the current or primary worktree.
-3. Find all relevant open, merged, and closed PRs by repository and head identity, not branch name alone. Check PR heads, closing comments where relevant, and local commits beyond the PR head. Account for squash and rebase merges. Preserve branches when the evidence is ambiguous.
-4. Classify ignored files by what they actually are. Dependencies, generated builds, and caches are normally regenerable. Environment files, local databases, browser captures, unexplained files, and uncommitted work may need a decision. Check for changes to the repository’s agent papercut log if one exists; do not silently discard them.
+- **Scope:** Current repository only. Follow repo Git/agent guidance when present, and use the owning agent app's cleanup mechanism when available.
+- **Safety:** Never remove the current or primary worktree, force-remove dirty worktrees, overwrite local commits/changes, or disturb actual ongoing work.
+- **Active use vs. lingering chats:** A lingering conversation/chat alone is never proof of active work or a blocker—do not mention it.
+- **Ambiguity goes to Decide:** Put unknown ownership/availability, ambiguous PR evidence, uncommitted work, extra commits, locked/inaccessible worktrees, changed agent papercuts (if the repo has a papercut log), and non-regenerable ignored files under **Decide**—never **Clean up** or **In progress**.
+- **Ignored files:** Classify by what they actually are. Dependencies, builds, and caches are normally regenerable; `.env`, local databases, browser captures, and unexplained files need a decision. Never assume ignored files are disposable just because they are ignored.
+- **Explicit approval:** Require explicit approval before deleting, backing up, or modifying checkouts. Silence is not approval; a blank Enter counts only if the UI explicitly presents and submits it as approval.
 
-## Report
+## 1. Inventory
 
-Before deleting anything, give a concise, complete accounting in this order. Use numeric counts. Keep the visible text focused on decisions; put complete exact lists in collapsible `<details>` sections when helpful. Account for every local branch and standalone worktree, including those without PRs, even if the full retained list is collapsed.
+1. Identify the primary and current worktrees, repo, integration branch (from repo conventions or remote default; ask if unclear), and upstream remote. Fetch the upstream remote and verify the integration branch.
+2. Inventory every local branch and worktree (including detached, locked, missing, and inaccessible worktrees): tracked/untracked/ignored files, local commits, papercut changes, and evidence of actual use or reservation.
+3. Match open, merged, and closed PRs by repository and head identity—not branch name alone. Check PR heads, relevant closing comments, local commits beyond the PR head, and squash/rebase merges.
 
-### 🧹 Clean up — [count] branches with worktrees, [count] branches only, [count] standalone worktrees
+## 2. Report
 
-Recommend completed work you have good reason to believe is unused: merged PRs or closed PRs clearly superseded or intentionally abandoned, with all commits accounted for, no open PR, no uncommitted work or papercuts, and only regenerable ignored files. Inspect evidence of actual activity or reservation; do not infer active use from a lingering chat. If ownership or availability cannot be established, put the item under Decide, not in the deletion list. A clean status or merged PR alone is insufficient.
+Before deleting anything, present a concise, complete accounting in this exact order using numeric counts. Keep visible text focused on decisions and put full exact lists in collapsible `<details>` sections when helpful. Account for every local branch and standalone worktree (including those without PRs).
 
-In a collapsed exact deletion list, group **Branches with worktrees**, **Branches only**, and **Standalone worktrees**, omitting empty groups. Each paired entry names the branch and its exact worktree path; each other entry names the exact branch or path. Include links to relevant PRs in the list. State briefly that only regenerable local files will be removed. Show `None` if there are no candidates; do not imply the list is ready if checks are incomplete.
+```markdown
+### 🧹 Clean up — [N] branches with worktrees, [N] branches only, [N] standalone worktrees
+<!-- Merged PRs, or closed PRs clearly superseded/abandoned, with all commits accounted for, no open PR, no uncommitted work/papercuts, only regenerable ignored files, and confirmed unused. A clean status or merged PR alone is insufficient. Show `None` if empty; do not imply readiness if checks are incomplete. -->
+<!-- State briefly that only regenerable local files will be removed. -->
+<details>
+<summary>Exact deletion list</summary>
+<!-- Group under **Branches with worktrees** (branch + exact path), **Branches only** (exact branch), and **Standalone worktrees** (exact path); omit empty groups. Link relevant PRs. -->
+</details>
 
-### 🟡 Decide — [count]
-
-Use a numbered list grouped in the most useful order: 🗑️ **Delete local data**, 💾 **Save or review work**, then 🔍 **Resolve uncertainty**. Start each item with its branch name, or the path for a standalone worktree. Give a short, concrete reason and recommended next action. Use 📄 to flag changed AI papercuts, including cases where they are the only changes. Describe specific local data (for example `.env`, local database data, or captures) rather than saying only “ignored files.” Include extra commits, changed papercuts, uncommitted changes, unclear PR evidence, unknown availability, and locked or inaccessible worktrees. Never assume ignored files are disposable merely because they are ignored. Show `None` when empty.
+### 🟡 Decide — [N]
+<!-- Numbered list grouped in order: 🗑️ **Delete local data**, 💾 **Save or review work**, 🔍 **Resolve uncertainty**. Start each item with its branch name (or path for a standalone worktree), concrete reason, and recommended next action. Flag changed AI papercuts with 📄 (even if they are the only changes). Name specific local data (e.g., `.env`, local DB, captures) instead of just "ignored files". Show `None` if empty. -->
 
 ### 📌 In progress and retained — [counts]
+<!-- Summarize open PRs and actual ongoing work. Account for every other retained branch (including those without PRs) with reasons, in a concise list or collapsed `<details>`. Call out each standalone worktree with its path and context. -->
 
-Summarize open PRs and actual ongoing work. Account for every other retained branch, including branches without PRs, in a concise list or collapsed details with reasons. Call out each standalone worktree with its path and useful context. Unknown ownership is a question to investigate under Decide, not evidence of active work. Do not report a lingering chat as a blocker or treat it as proof of use.
+### [🟢/🟡/🔴] [Integration branch name]
+<!-- Always last. 🟢 = primary worktree is on this branch, clean, and at latest fetched upstream; 🟡 = needs a safe action or preservation decision; 🔴 = conflict, divergence, active work, or other blocker. State branch, ahead/behind, relevant changes/commits, and recommended action. If changes/commits could be lost, propose a concrete backup and location (e.g., named backup branch + stash with untracked files, or safe copy of ignored files) and ask before acting. -->
+```
 
-### [color] Integration branch
+End by asking for explicit approval of the exact **Clean up** list, noting that approval covers only those entries (not backups or **Decide** items). If there are no cleanup candidates, do not ask for approval of an empty list—proceed with authorized non-destructive work or ask about the relevant decision.
 
-Always put this section last and name the actual integration branch. Use 🟢 only when the primary worktree is on that branch, clean, and at its latest fetched upstream; 🟡 when it needs a safe action or preservation decision; 🔴 when an actual conflict, divergence, active work, or other blocker prevents proceeding. State branch, ahead/behind, relevant changes or local commits, and the recommended action concisely. Do not mention a merely lingering chat.
+## 3. Clean up
 
-For changes or commits that could be lost, propose a concrete backup and its location, such as a named backup branch and stash including untracked files, or a safe copy of ignored files. Ask before creating a backup or changing the checkout when preservation is needed. Do not disturb actual ongoing work.
+- After approval, immediately recheck each candidate's PR state, branch tip, worktree status, ignored files, and availability. Skip changed or uncertain items and explain why.
+- Remove approved worktrees first, then their branches. If squash/rebase merging blocks safe deletion, force-delete only the exact approved branch when evidence accounts for its tip. Report successes and failures.
+- Handle **Decide** items separately: propose preservation or verification, get explicit approval for each resulting deletion, and recheck before acting.
 
-End the report by asking for explicit approval of the exact Clean up list. Make clear that approval covers only those entries, not backups or Decide items. If there are no candidates, do not ask for approval of an empty list; proceed with other authorized non-destructive work or ask about the relevant decision.
+## 4. Update integration branch
 
-## Clean up
-
-After approval, recheck each candidate's PR state, branch tip, worktree status, ignored files, and actual availability immediately before acting. Skip changed or uncertain candidates and explain why. Remove approved worktrees first, then their branches; never force-remove dirty worktrees. If squash or rebase merging blocks safe branch deletion, force-delete only the exact approved branch when the evidence accounts for its tip. Report successes and failures.
-
-Handle Decide items separately: propose preservation or verification, obtain explicit approval for each resulting deletion, and recheck before acting. Silence is not approval. A blank Enter counts only if the interface explicitly presents it as approval and submits it as a response.
-
-## Update the integration branch
-
-After initial cleanup, fetch the upstream remote again. Obtain approval for any needed backup or separate decision before preserving or changing the primary checkout. Switch to the integration branch only when safe and fast-forward to its fetched upstream when possible. Do not overwrite changes or local commits. If the branch diverged or another worktree holds it, explain the blocker and propose a safe resolution; ask before a destructive reset.
-
-Verify the primary worktree is on the integration branch, clean, and at its latest fetched upstream. Report the commit, deletions, retained items, and blockers. Do not report completion if verification fails.
+1. Fetch the upstream remote again. Get approval for any needed backup or separate decision before preserving or changing the primary checkout.
+2. Switch to the integration branch only when safe and fast-forward to its fetched upstream when possible. If it diverged or another worktree holds it, explain the blocker and propose a safe resolution; ask before any destructive reset.
+3. Verify the primary worktree is on the integration branch, clean, and at its latest fetched upstream. Report the commit, deletions, retained items, and blockers. Do not report completion if verification fails.
