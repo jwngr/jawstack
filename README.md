@@ -20,6 +20,7 @@ Reusable AI agent skills and workflows for shipping software.
 
 - **handoff** — summarize where work stands so another session can pick it up without starting over.
 - **catch-up** — check on older or paused work and recommend whether to continue, rework, or drop it.
+- **reset-git** — account for local branches and worktrees, clean up completed work, and update the primary checkout.
 
 ## Usage
 

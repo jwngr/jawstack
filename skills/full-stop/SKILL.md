@@ -1,6 +1,6 @@
 ---
 name: full-stop
-description: Take a requested change through implementation, verification, review, and a ready-for-review pull request, then stop before merging. Use when the user asks to finish a change or get it ready for review.
+description: Take a requested change through implementation, verification, review, and a ready-for-review pull request, then stop before merging. Use when the user says full stop, asks to finish a change, or wants it taken all the way to a PR.
 ---
 
 # Full Stop
@@ -11,7 +11,7 @@ Take the requested change all the way to a ready-for-review pull request, then s
 
 1. **Clarify the goal.** Understand what the change should do and how to tell it works, using the conversation and project docs. Ask only about missing decisions that would meaningfully change the result.
 2. **Read the room.** Check the project's instructions, current branch and git status, relevant code, and existing checks. Keep any unrelated local changes untouched.
-3. **Plan to fit the task.** For bigger or trickier changes, settle the design and tradeoffs before writing a lot of code. For straightforward work, just get moving.
+3. **Plan to fit the task.** For bigger or trickier changes, settle the design and tradeoffs before writing a lot of code—only pause to ask the user if an important product or design decision is genuinely open. For straightforward work, just get moving.
 4. **Build in small steps.** Follow local conventions and use the project's usual testing and debugging workflow.
 5. **Verify.** Run the checks the project expects and any tests that cover your change. Fix failures you caused; report unrelated failures clearly.
 6. **Review.** Use `review-pr` to inspect your full diff against the goal and project standards. Fix valid issues and re-run the relevant checks.
