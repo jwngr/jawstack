@@ -12,8 +12,8 @@ Account for the current repository, clean up completed work, and finish with the
 
 - **Scope:** Current repository only. Follow repo Git/agent guidance when present, and use the owning agent app's cleanup mechanism when available.
 - **Safety:** Never remove the current or primary worktree, force-remove dirty worktrees, overwrite local commits/changes, or disturb actual ongoing work.
-- **Active use vs. lingering chats:** A lingering conversation/chat alone is never proof of active work or a blocker—do not mention it.
-- **Ambiguity goes to Decide:** Put unknown ownership/availability, ambiguous PR evidence, uncommitted work, extra commits, locked/inaccessible worktrees, changed agent papercuts (if the repo has a papercut log), and non-regenerable ignored files under **Decide**—never **Clean up** or **In progress**.
+- **Active use vs. lingering sessions:** A lingering chat or unverified agent-app reservation is never proof of active work or a blocker—do not mention it, and do not hold back a merged, clean worktree just because you cannot confirm whether an app session still points to it.
+- **Ambiguity goes to Decide:** Put ambiguous PR evidence, uncommitted work, extra commits, locked/inaccessible worktrees, changed agent papercuts (if the repo has a papercut log), and non-regenerable ignored files under **Decide**—never **Clean up** or **In progress**.
 - **Ignored files:** Classify by what they actually are. Dependencies, builds, and caches are normally regenerable; `.env`, local databases, browser captures, and unexplained files need a decision. Never assume ignored files are disposable just because they are ignored.
 - **Explicit approval:** Require explicit approval before deleting, backing up, or modifying checkouts. Silence is not approval; a blank Enter counts only if the UI explicitly presents and submits it as approval.
 
@@ -29,7 +29,7 @@ Before deleting anything, present a concise, complete accounting in this exact o
 
 ```markdown
 ### 🧹 Clean up — [N] branches with worktrees, [N] branches only, [N] standalone worktrees
-<!-- Merged PRs, or closed PRs clearly superseded/abandoned, with all commits accounted for, no open PR, no uncommitted work/papercuts, only regenerable ignored files, and confirmed unused. A clean status or merged PR alone is insufficient. Show `None` if empty; do not imply readiness if checks are incomplete. -->
+<!-- Merged PRs, or closed PRs clearly superseded/abandoned, with all commits accounted for, no open PR, no uncommitted work/papercuts, only regenerable ignored files, and no concrete evidence of an actively running process/agent. Show `None` if empty; do not imply readiness if checks are incomplete. -->
 <!-- State briefly that only regenerable local files will be removed. -->
 <details>
 <summary>Exact deletion list</summary>

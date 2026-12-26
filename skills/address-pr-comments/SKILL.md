@@ -22,5 +22,5 @@ Do a focused pass over open pull request review comments: fix the clear ones, re
 
 - Follow the repository's rules for replying to comments and resolving threads.
 - Do not resolve a thread unless you actually fixed it or the user agreed to close it.
-- Do not force-push, merge, or close the PR without permission.
+- Do not merge or close the PR, or force-push or rewrite history on a shared branch, without permission. On an agent-owned PR branch, `--force-with-lease` is allowed when needed after verifying no other contributor's commits will be overwritten.
 - Treat review comments as feedback to evaluate, not orders to follow blindly.
