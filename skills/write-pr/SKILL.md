@@ -26,8 +26,6 @@ Attach verification screenshots directly to the PR description with `gh pr creat
 
 Place each screenshot where it best supports the explanation. For example, include `![Keyboard focus on Inbox](./focus.png)` in `body.md` and pass `--body-file body.md --attach ./focus.png`. Repeat `--attach` for each file. GitHub CLI replaces matching local paths with hosted URLs and appends any unreferenced images at the end.
 
-Verify the saved description with `gh pr view --json body`. If an upload fails, check which images succeeded before retrying to avoid duplicates.
-
 ## Style
 
 - Lead with the problem or impact, not "This PR adds…".
