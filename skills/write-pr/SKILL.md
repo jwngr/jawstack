@@ -20,6 +20,14 @@ Write for the reviewer. Make it easy to see why this change exists, what it does
 5. Call out breaking changes or rollout steps when they apply. Drop empty sections that add no value if the repo allows it.
 6. Double-check that the title and body match the actual diff, and be upfront about anything you aren't sure about.
 
+## GitHub screenshots
+
+Attach verification screenshots directly to the PR description with `gh pr create --attach` or `gh pr edit --attach`. Never commit them or use browser automation to upload them.
+
+Place each screenshot where it best supports the explanation. For example, include `![Keyboard focus on Inbox](./focus.png)` in `body.md` and pass `--body-file body.md --attach ./focus.png`. Repeat `--attach` for each file. GitHub CLI replaces matching local paths with hosted URLs and appends any unreferenced images at the end.
+
+Verify the saved description with `gh pr view --json body`. If an upload fails, check which images succeeded before retrying to avoid duplicates.
+
 ## Style
 
 - Lead with the problem or impact, not "This PR adds…".
