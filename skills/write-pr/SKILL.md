@@ -20,6 +20,17 @@ Write for the reviewer. Make it easy to see why this change exists, what it does
 5. Call out breaking changes or rollout steps when they apply. Drop empty sections that add no value if the repo allows it.
 6. Double-check that the title and body match the actual diff, and be upfront about anything you aren't sure about.
 
+## Report after creating a PR
+
+When responding to the user after creating a PR, include its link and:
+
+- **Merge risk: High, Medium, Low, or None.** Explain the judgment in concrete terms: what could go wrong, the evidence from verification, and any meaningful uncertainty. High means a plausible serious regression, difficult rollback, or substantial uncertainty needs attention; Medium means meaningful risk or a verification gap; Low means limited risk supported by scope and verification; None means no meaningful merge risk identified. Judge risk from the change and evidence, not line count alone.
+- **Lines changed:** Count additions and deletions across the entire PR diff against its base, assigning each file to one category. Always include `Source: +N -M`, even when both are zero. Include `Test`, `Docs`, and `Agents` only when they have changes; Agents covers agent instructions and skills. Include `Other` only when it has changes and briefly describe its contents, such as configuration. Add context where counts could mislead, such as generated files, renames, or large mechanical changes.
+- **Blast radius:** Describe how widely the change can affect behavior or users, including shared code and any boundaries that limit impact.
+- **Tradeoffs:** Call out hacky workarounds, duplication, shortcuts, or unusually broad changes and their implications. Say `None identified` if there are no noteworthy tradeoffs.
+
+Keep this report distinct from the PR description; follow the repository's template and reviewer needs for the PR itself.
+
 ## GitHub screenshots
 
 Attach verification screenshots directly to the PR description with `gh pr create --attach` or `gh pr edit --attach`. Never commit them or use browser automation to upload them.
