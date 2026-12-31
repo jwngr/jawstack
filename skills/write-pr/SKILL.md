@@ -17,7 +17,7 @@ When available, use `technical-writing` to write the PR title and description.
 4. Draft the shortest description that answers a reviewer's main questions:
    - **Why:** the problem or goal behind the change.
    - **What changed:** a few outcome-focused bullets grouped by theme.
-   - **Verification:** the checks you actually ran and their results (omit only if no checks apply or the repo's template leaves it out).
+   - **Verification:** Describe how you verified the change and what you observed. Focus on relevant scenarios, edge cases, measurements, and visual evidence. Mention meaningful gaps. Omit routine checks already covered by CI unless their results matter to this change.
    - **Risk / reviewer focus:** likely regressions, blast radius, reversibility, or rollout notes.
 5. Call out breaking changes or rollout steps when they apply. Drop empty sections that add no value if the repo allows it.
 6. Double-check that the title and body match the actual diff, and be upfront about anything you aren't sure about.

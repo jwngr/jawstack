@@ -25,10 +25,21 @@ Help readers understand the subject accurately with as little effort as possible
 - Use paragraphs for explanations, bullets for collections, numbered lists
   for sequences, and tables for comparisons and structured information.
 - Design tables around what the reader needs to understand or compare.
-  Choose meaningful rows, columns, and headers. Include the context,
-  units, and baselines needed to interpret the values.
+  Choose meaningful rows, columns, and headers.
 - Use formatting sparingly to make information easier to scan.
 - Avoid repeating information across headings, paragraphs, lists, and tables.
+
+## Report measurements
+
+- Compare results in a table. Include units for each measurement and
+  identify the baseline.
+- Show each new value with its percentage change from the baseline in
+  parentheses. For a baseline of 833 ms, write 838 ms (+0.6%). If the
+  baseline is zero, report the absolute change instead.
+- Omit separate delta columns unless the absolute difference matters.
+- Include enough detail to interpret and reproduce the measurements,
+  such as the sample size, environment, and method.
+- Report regressions and inconclusive results as clearly as improvements.
 
 ## Write natural prose
 
