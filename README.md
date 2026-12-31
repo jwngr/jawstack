@@ -13,6 +13,10 @@ Reusable AI agent skills and workflows for shipping software.
 
 - **technical-writing** — write clear, precise docs, code comments, PR descriptions, and product text that readers can understand without the original conversation.
 
+### Design & maintenance
+
+- **simplify** — decide whether to remove, narrow, or keep an abstraction by tracing what changes for its callers.
+
 ### Review & PRs
 
 - **review-pr** — review a diff for bugs, project standards, spec fit, and merge risk.
