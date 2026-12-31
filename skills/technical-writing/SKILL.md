@@ -21,6 +21,9 @@ Help readers understand the subject accurately with as little effort as possible
 
 ## Organize information deliberately
 
+- When covering multiple distinct changes or ideas, make them immediately
+  apparent to the reader. Consider a short list that names and explains
+  each one.
 - Use descriptive, sentence-case headings.
 - Use paragraphs for explanations, bullets for collections, numbered lists
   for sequences, and tables for comparisons and structured information.
