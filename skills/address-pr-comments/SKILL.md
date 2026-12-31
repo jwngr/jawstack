@@ -7,6 +7,8 @@ description: Review open pull request comments, fix the obvious ones directly, s
 
 Do a focused pass over open pull request review comments: fix the clear ones, reply and resolve them, and surface anything that needs a human call.
 
+When available, use `technical-writing` to write replies to review comments.
+
 ## Workflow
 
 1. Find the PR from the user's link or the current branch, and read the full diff along with all open review threads.

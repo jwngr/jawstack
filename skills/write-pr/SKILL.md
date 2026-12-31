@@ -7,6 +7,8 @@ description: Write or refine a pull request title and description that clearly e
 
 Write for the reviewer. Make it easy to see why this change exists, what it does, and where to focus attention.
 
+When available, use `technical-writing` to write the PR title and description.
+
 ## Workflow
 
 1. Check the repository's PR template and contribution guidelines, and follow their structure.
