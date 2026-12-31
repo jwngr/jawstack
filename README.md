@@ -9,6 +9,10 @@ Reusable AI agent skills and workflows for shipping software.
 - **full-stop** — build, verify, review, and open a ready-for-review pull request, then stop before merging.
 - **full-send** — run `full-stop`, follow the PR through CI and review, and merge once every required check and approval is in place.
 
+### Writing
+
+- **technical-writing** — write clear, precise docs, code comments, PR descriptions, and product text that readers can understand without the original conversation.
+
 ### Review & PRs
 
 - **review-pr** — review a diff for bugs, project standards, spec fit, and merge risk.
