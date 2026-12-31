@@ -15,6 +15,7 @@ Reusable AI agent skills and workflows for shipping software.
 
 ### Review & PRs
 
+- **split-prs** — divide work into reviewable PRs, identify dependencies, and check integration and rollout order.
 - **review-pr** — review a diff for bugs, project standards, spec fit, and merge risk.
 - **write-pr** — write a clear, reviewer-friendly PR title and description.
 - **address-pr-comments** — fix obvious PR review comments, reply and resolve them, and suggest next steps for the rest.
