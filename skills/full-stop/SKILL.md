@@ -18,6 +18,8 @@ Take the requested change all the way to a ready-for-review pull request, then s
 7. **Write the PR.** Use `write-pr` to draft a clear title and reviewer-friendly description.
 8. **Open and stop.** Open or update a ready-for-review pull request (unless the user or project asks for a draft). Share the PR link, check results, review status, any remaining risks, and the next step. Do not merge.
 
+If Simmer is installed, link the PR to related kernels and capture worthwhile follow-ups outside its scope.
+
 ## Boundaries
 
 - Follow the repository's rules for branch names, checks, and PR format.

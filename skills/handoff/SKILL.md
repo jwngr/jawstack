@@ -20,3 +20,5 @@ Give the next session everything it needs to pick up smoothly and safely, withou
 Link or point to existing plans, specs, issues, commits, and diffs instead of copying them. Keep it compact—skip the play-by-play of how you got here. Include the exact IDs, branch names, and paths needed to resume, and never imply something succeeded unless it actually did.
 
 Write the handoff directly in your reply by default. Only write it to a file if the user asks for one or gives you a path, and report that path when you do.
+
+If Simmer is installed, update related kernels with where the work stands and what to try next. Create a separate kernel for any follow-up worth tracking independently.
