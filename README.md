@@ -16,6 +16,7 @@ Reusable AI agent skills and workflows for shipping software.
 ### Design & cleanup
 
 - **simplify** — decide whether to remove, narrow, or keep an abstraction by tracing what changes for its callers.
+- **slop-audit** — challenge proposed deletions, estimate net savings, and report bugs separately.
 
 ### Review & PRs
 
