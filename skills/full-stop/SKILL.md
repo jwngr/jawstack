@@ -18,6 +18,12 @@ Take the requested change all the way to a ready-for-review pull request, then s
 7. **Write the PR.** Use `write-pr` to draft a clear title and reviewer-friendly description.
 8. **Open and stop.** Open or update a ready-for-review pull request (unless the user or project asks for a draft). Share the PR link, check results, review status, any remaining risks, and the next step. Do not merge.
 
+## Before ending the turn
+
+Verify the requested deliverables against what actually exists before stopping. For a stack, track each PR's intended outcome and live state separately—a superseded PR may need closing while others stay open—and verify the combined behavior when it matters.
+
+If authorized work remains, take the next step rather than stopping early; a pending check or remote hiccup may still leave local verification you can run. If blocked, state what you tried, what remains, and the exact decision, access, or dependency needed to proceed.
+
 ## Boundaries
 
 - Follow the repository's rules for branch names, checks, and PR format.
