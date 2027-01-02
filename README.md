@@ -16,6 +16,7 @@ Reusable AI agent skills and workflows for shipping software.
 ### Design & cleanup
 
 - **simplify** — decide whether to remove, narrow, or keep an abstraction by tracing what changes for its callers.
+- **slop-audit** — challenge proposed deletions, estimate net savings, and report bugs separately.
 
 ### Review & PRs
 
@@ -23,10 +24,6 @@ Reusable AI agent skills and workflows for shipping software.
 - **write-pr** — write a clear, reviewer-friendly PR title and description.
 - **address-pr-comments** — fix obvious PR review comments, reply and resolve them, and suggest next steps for the rest.
 - **babysit-pr** — watch an open pull request through CI and review feedback until it is green or blocked.
-
-### Design & cleanup
-
-- **slop-audit** — challenge proposed deletions, estimate net savings, and report bugs separately.
 
 ### Sessions
 

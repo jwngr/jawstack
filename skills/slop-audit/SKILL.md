@@ -38,9 +38,9 @@ Lead with a compact summary:
 - **Net removable lines** by risk tier, with conditional lines listed separately.
 - **Real bugs found** (separate from cleanup so bug fixes are not bundled with mechanical cuts).
 - **Coverage** (files read, exclusions, and any gaps).
-- **First patch:** one concrete, independent starting cut with its verification check.
+- **First patch:** one concrete, independent starting cut with its verification check (or "none recommended" when surviving net cuts are 0).
 
-Keep the detailed ledger available for inspection with: path and line ranges, reason, risk tier, counterevidence checked, net lines, and required verification.
+Keep the detailed ledger available for inspection with only surviving cuts (path and line ranges, reason, risk tier, counterevidence checked, net lines, and required verification). List withdrawn or checked-and-kept leads separately.
 
 ## Boundaries
 
