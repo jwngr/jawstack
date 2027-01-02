@@ -13,7 +13,7 @@ Take the requested change all the way to a ready-for-review pull request, then s
 2. **Read the room.** Check the project's instructions, current branch and git status, relevant code, and existing checks. Keep any unrelated local changes untouched.
 3. **Plan to fit the task.** For bigger or trickier changes, settle the design and tradeoffs before writing a lot of code—only pause to ask the user if an important product or design decision is genuinely open. For straightforward work, just get moving.
 4. **Build in small steps.** Follow local conventions and use the project's usual testing and debugging workflow.
-5. **Verify.** Run the checks the project expects and any tests that cover your change. Fix failures you caused; report unrelated failures clearly.
+5. **Verify.** Run the checks the project expects and any tests that cover your change. For UI changes, capture and inspect representative screenshots and include them in the PR; report any blocker. Fix failures you caused; report unrelated failures clearly.
 6. **Review.** Use `review-pr` to inspect your full diff against the goal and project standards. Fix valid issues and re-run the relevant checks.
 7. **Write the PR.** Use `write-pr` to draft a clear title and reviewer-friendly description.
 8. **Open and stop.** Open or update a ready-for-review pull request (unless the user or project asks for a draft). Share the PR link, check results, review status, any remaining risks, and the next step. Do not merge.
