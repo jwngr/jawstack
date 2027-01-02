@@ -13,7 +13,8 @@ Run `full-stop`, follow the PR through CI and review, and merge it once everythi
 2. Use `babysit-pr` to follow CI and review feedback. Fix valid issues and follow the review reply check below before resolving any thread.
 3. Before merging, confirm the PR still matches the request, all required checks and approvals pass, and the review reply check below passes on the current head.
 4. Merge using the repository's preferred method. Invoking `full-send` authorizes the merge once these checks pass.
-5. Confirm the merge succeeded. Report the PR link, check results, follow-up work, and review counts. Count each thread once per category and include zero counts. Use this format `Review comments: 3 received, 3 replied to, 3 resolved, 0 outstanding.`
+5. Confirm the merge succeeded. If Simmer is installed, reconcile related kernels with what shipped. Mark completed work done and capture worthwhile follow-ups from review.
+6. Report the PR link, check results, follow-up work, and review counts. Count each thread once per category and include zero counts. Use this format `Review comments: 3 received, 3 replied to, 3 resolved, 0 outstanding.`
 
 ## Review reply check
 

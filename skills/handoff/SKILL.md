@@ -21,4 +21,4 @@ Link or point to existing plans, specs, issues, commits, and diffs instead of co
 
 Write the handoff directly in your reply by default. Only write it to a file if the user asks for one or gives you a path, and report that path when you do.
 
-The optional `simmer` skill can help the next session pick up where you left off. Use your judgment about what belongs in an existing kernel and what deserves its own.
+If Simmer is installed, update related kernels with where the work stands and what to try next. Create a separate kernel for any follow-up worth tracking independently.
