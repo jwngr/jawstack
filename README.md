@@ -46,7 +46,7 @@ Some workflows handle one focused activity, while others combine implementation,
 
 Larger workflows can call smaller workflows as steps. Make sure your agent can find the steps a workflow depends on. Install only the workflows you plan to use; the descriptions explain their purpose and any dependencies.
 
-For work you track in Simmer, its optional `simmer` skill can help carry context between sessions. Install it separately if useful. These workflows do not require Simmer or search for or create kernels automatically.
+Install the optional `simmer` skill to carry work across sessions. Agents use their judgment about when to search for context, update a kernel, or create one for something worth revisiting.
 
 ### Installing in a project
 
