@@ -4,6 +4,10 @@ Reusable AI agent skills and workflows for shipping software.
 
 ## Skills
 
+### Project setup
+
+- **set-up-project** — organize the README, agent instructions, shared documentation, and project-local skills around their intended audiences.
+
 ### End-to-end
 
 - **full-stop** — build, verify, review, and open a ready-for-review pull request, then stop before merging.
