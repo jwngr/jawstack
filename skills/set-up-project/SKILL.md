@@ -39,11 +39,13 @@ can adopt these practices before it has a stack or a test suite.
 
 Keep one authoritative home for each piece of information. Preserve useful
 existing content and incoming links when reorganizing it. Update references to
-moved files. Surface conflicts with existing project guidance before changing
-its meaning. On a refresh, reconcile existing content rather than appending
-another copy. Leave correct, well-placed content unchanged; a refresh may
-produce no edits. Each edit should fix a concrete gap, stale fact, duplication,
-or misplaced content rather than merely restyling existing prose.
+moved files, and report unrelated pre-existing broken links separately instead
+of fixing them in the same pass. Surface conflicts with existing project
+guidance before changing its meaning. On a refresh, reconcile existing content
+rather than appending another copy. Leave correct, well-placed content
+unchanged; a refresh may produce no edits. Each edit should fix a concrete gap,
+stale fact, duplication, or misplaced content rather than merely restyling
+existing prose.
 
 If tooling, conventional entry points, or existing links require a shared document
 outside `docs/`, preserve it for this pass. Report the exception, its dependency,
@@ -109,7 +111,9 @@ stack and checks. For a repo without checks yet, document them once they exist.
 
 Review the diff for contradictions, duplication, and instructions that assume
 tools or paths the repo lacks. Confirm that the README leads readers to the
-right places, `AGENTS.md` contains only agent-specific guidance, and links resolve.
+right places, `AGENTS.md` contains only agent-specific guidance, and links you
+added or updated resolve (report unrelated pre-existing broken links
+separately).
 Confirm commands against the repo and distinguish commands you found from checks
 you actually ran. Summarize what you wrote, any layout exceptions and migration
 requirements, and unresolved decisions. If no useful changes were needed, say so.
