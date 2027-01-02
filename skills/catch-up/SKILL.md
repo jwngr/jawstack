@@ -9,6 +9,8 @@ Get the user back into flow on older or paused work with minimal cognitive load,
 
 A "catch up" request authorizes closing this task's own PRs/issues on a clear **DROP**, posting a brief handoff comment if superseded by a teammate's open PR, rebasing this task's own branch with `--force-with-lease`, and stopping task-started processes. Never merge or close a teammate's PR.
 
+If the user identifies a Simmer kernel for this work, use the optional `simmer` skill if available to read its context before verifying current state. Do not search for or create kernels for a general catch-up.
+
 ## 1. Verify current state
 
 Fetch latest `origin` and check live GitHub and the default branch:

@@ -25,3 +25,4 @@ Take the requested change all the way to a ready-for-review pull request, then s
 - Pause and ask before doing anything that needs permission you don't have, or when an important product or design decision is still open.
 - Don't call the work done if required checks or goals aren't met—say what's blocking you and what needs to happen next.
 - Keep unrelated changes out of the PR.
+- If this work is already associated with a Simmer kernel, or the user requests a Simmer update, use the optional `simmer` skill if available to record a concise, shareable outcome and next step. Keep secrets, claim tokens, and private transcripts out of it. Do not search for or create a kernel otherwise.

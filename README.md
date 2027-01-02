@@ -46,6 +46,8 @@ Some workflows handle one focused activity, while others combine implementation,
 
 Larger workflows can call smaller workflows as steps. Make sure your agent can find the steps a workflow depends on. Install only the workflows you plan to use; the descriptions explain their purpose and any dependencies.
 
+For work you track in Simmer, its optional `simmer` skill can help carry context between sessions. Install it separately if useful. These workflows do not require Simmer or search for or create kernels automatically.
+
 ### Installing in a project
 
 For a team project, keep the selected skill files in that project's `.agents/skills/<name>/SKILL.md` and commit them. This makes the setup available to teammates and keeps it with the project. Copy the files, or use a skills installer that copies them into the project. Avoid symlinks for a shared setup: they point to a separate local checkout that teammates may not have. Symlinks are useful when you maintain one local source of truth and accept that the setup is machine-specific.
