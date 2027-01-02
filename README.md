@@ -56,3 +56,14 @@ npx skills add jwngr/jawstack \
 ```
 
 Check the installer's output and commit the files it adds. Add other workflows with additional `--skill <name>` options as needed. If you prefer manual installation, copy each selected `skills/<name>/SKILL.md` into `.agents/skills/<name>/SKILL.md`.
+
+## Inspiration
+
+Ideas and references that shape these workflows:
+
+- [**A Philosophy of Software Design**](https://web.stanford.edu/~ouster/cgi-bin/book.php) by John Ousterhout — deep modules, information hiding, pulling complexity down, and eliminating special cases.
+- [**Designing Data-Intensive Applications**](https://dataintensive.net/) by Martin Kleppmann — data models, schema evolution, backward/forward compatibility, and safe rollouts.
+- [**Simple Made Easy**](https://www.infoq.com/presentations/Simple-Made-Easy/) by Rich Hickey — separating *simple* (un-complected) from *easy* (familiar).
+- [**Parse, Don't Validate**](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/) by Alexis King — making invalid states unrepresentable at boundaries so callers don't repeat defensive checks.
+- [**Tidy First?**](https://www.oreilly.com/library/view/tidy-first/9781098151232/) by Kent Beck — separating structural tidying from behavioral changes and deciding when to tidy.
+- [**Google Engineering Practices — Code Review**](https://google.github.io/eng-practices/review/) — small CLs, clear descriptions, and focused, constructive code review.
