@@ -13,7 +13,7 @@ Reusable AI agent skills and workflows for shipping software.
 
 - **technical-writing** — write clear, precise docs, code comments, PR descriptions, and product text that readers can understand without the original conversation.
 
-### Design & maintenance
+### Design & cleanup
 
 - **simplify** — decide whether to remove, narrow, or keep an abstraction by tracing what changes for its callers.
 
