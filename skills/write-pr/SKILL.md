@@ -35,7 +35,7 @@ Keep this report distinct from the PR description; follow the repository's templ
 
 ## GitHub screenshots
 
-Attach verification screenshots directly to the PR description with `gh pr create --attach` or `gh pr edit --attach`. Never commit them or use browser automation to upload them.
+For UI changes, use a labeled before-and-after table with matching viewport and data when a meaningful before exists; otherwise show the result. Attach verification screenshots directly to the PR description with `gh pr create --attach` or `gh pr edit --attach`. Never commit them or use browser automation to upload them.
 
 Place each screenshot where it best supports the explanation. For example, include `![Keyboard focus on Inbox](./focus.png)` in `body.md` and pass `--body-file body.md --attach ./focus.png`. Repeat `--attach` for each file. GitHub CLI replaces matching local paths with hosted URLs and appends any unreferenced images at the end.
 
