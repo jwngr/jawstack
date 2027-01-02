@@ -20,7 +20,7 @@ Reusable AI agent skills and workflows for shipping software.
 - **address-pr-comments** — fix obvious PR review comments, reply and resolve them, and suggest next steps for the rest.
 - **babysit-pr** — watch an open pull request through CI and review feedback until it is green or blocked.
 
-### Codebase audits
+### Design & cleanup
 
 - **slop-audit** — challenge proposed deletions, estimate net savings, and report bugs separately.
 

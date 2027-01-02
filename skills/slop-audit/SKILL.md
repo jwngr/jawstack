@@ -5,41 +5,45 @@ description: Audit a codebase or named area for removable complexity, duplicatio
 
 # Slop Audit
 
-Record the revision and local differences. Inventory the source and tests in
-scope, including untracked work when relevant. Identify generated or vendored
-exclusions. Read each in-scope file in full and track coverage by file. If
-coverage is partial, name the gaps and limit any totals accordingly.
+Systematically find removable code, duplication, and weak tests without overstating savings or breaking indirect callers.
 
-## Find candidates and challenge them
+## 1. Scope and inventory
 
-Look for wrappers that add no behavior, repeated logic, obsolete compatibility
-paths, impossible branches, restatement comments, and tests that still pass
-when the behavior breaks. Treat these as leads. For each, sketch the smallest
-replacement and identify the behavior or protection that could disappear.
+1. Record the revision and local differences.
+2. Inventory the source and test files in scope (including untracked work when relevant) and note generated or vendored exclusions.
+3. If the inventory is too large to read in full, confirm a narrower scope or batch the audit rather than silently sampling.
+4. Read each in-scope file in full and track coverage by file. If coverage is partial, name the gaps and limit totals to what was read.
 
-When independent review is available and authorized, group related findings
-and have a fresh agent make the strongest case for keeping each piece.
-Otherwise do a separate challenge pass and disclose that it was self-review.
+## 2. Find candidates and challenge them
 
-- Trace callers beyond imports through configuration, build scripts, dynamic
-  entry points, published APIs, examples, and downstream users.
-- Compare error behavior, ordering, state, and resource ownership before
-  merging similar implementations. A useful public function can keep its
-  contract while sharing its implementation.
-- For tests, name the regression another test would catch before calling one
-  redundant. Preserve evidence of real bugs separately.
-- Resolve disagreements against the code. Withdraw weak findings. Put cuts
-  that require product decisions or unverified assumptions in a separate group.
+Look for wrappers that add no behavior, repeated logic, obsolete compatibility paths, impossible branches, restatement comments, and tests that still pass when the behavior breaks. Treat each as a lead: sketch the smallest replacement and note what behavior or protection could disappear.
 
-## Count what would actually disappear
+When independent review is available and authorized, group related findings and have a fresh agent make the strongest case for keeping each piece. Otherwise run a separate challenge pass and disclose that it was self-review.
 
-Record path and line ranges, reason, risk, counterevidence, and the verification
-needed for each surviving cut. Assign overlapping lines once, choose one of
-mutually exclusive alternatives, and subtract replacement lines including any
-new tests. Label estimates and ranges. Count a shared replacement only once.
+- **Indirect callers:** Trace beyond direct imports—check config, build scripts, dynamic entry points, published APIs, examples, and downstream users.
+- **Hidden differences:** Compare error behavior, ordering, state, and resource ownership before merging similar code. A public function can keep its contract while sharing an implementation.
+- **Tests:** Name the regression another test would catch before calling a test redundant. Preserve evidence of real bugs separately.
+- **Resolution:** Resolve disagreements against the code and withdraw weak findings. Move cuts that depend on product decisions or unverified assumptions into a separate conditional group.
 
-Lead with net removable lines by risk, conditional lines separately, bugs,
-and coverage. Suggest a first independent patch with a concrete check.
-Separate bug fixes from mechanical cuts so they can be reviewed on their own.
-Keep the detailed ledger available for inspection. Stop before editing when
-the user asked for an audit alone.
+## 3. Count net savings and report
+
+Assign overlapping lines once, pick one of mutually exclusive alternatives, subtract replacement lines (including any new tests), and count shared replacements once. Label estimates and ranges.
+
+Classify surviving cuts by risk:
+- **Low:** safe mechanical removal with no behavioral ambiguity.
+- **Medium:** safe once a named verification check passes.
+- **Conditional:** requires a product decision or unverified assumption (report separately from net removable totals).
+
+Lead with a compact summary:
+- **Net removable lines** by risk tier, with conditional lines listed separately.
+- **Real bugs found** (separate from cleanup so bug fixes are not bundled with mechanical cuts).
+- **Coverage** (files read, exclusions, and any gaps).
+- **First patch:** one concrete, independent starting cut with its verification check.
+
+Keep the detailed ledger available for inspection with: path and line ranges, reason, risk tier, counterevidence checked, net lines, and required verification.
+
+## Boundaries
+
+- Read-only by default: stop before editing unless the user asks to apply changes.
+- Never bundle bug fixes into mechanical cleanup patches.
+- Use `simplify` instead when evaluating whether a specific abstraction or boundary should be redesigned.
